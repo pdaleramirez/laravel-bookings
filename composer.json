@@ -1,0 +1,55 @@
+{
+    "name": "pdaleramirez/laravel-bookings",
+    "description": "Booking requests for Laravel: a public request endpoint with spam protection and rate limits, staff decisions with status rules, and an admin API. Single-site out of the box; multi-tenant through adapters.",
+    "keywords": ["laravel", "bookings", "scheduling", "booking-requests", "turnstile"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Dale Ramirez"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "laravel/pint": "^1.24"
+    },
+    "suggest": {
+        "knuckleswtf/scribe": "Reads the endpoint attributes to document the API (OpenAPI)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Pdaleramirez\\LaravelBookings\\": "src/",
+            "Pdaleramirez\\LaravelBookings\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pdaleramirez\\LaravelBookings\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pdaleramirez\\LaravelBookings\\BookingsServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
